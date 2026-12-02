@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Environment & Local Storage ###
+.env
+.env.*
+!.env.example
+src/main/resources/application-local.yml
+data/
+uploads/

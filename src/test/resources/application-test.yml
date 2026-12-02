@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ledgerflow_test}
+    username: ${SPRING_DATASOURCE_USERNAME:ledgerflow_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:ledgerflow}
+    driver-class-name: org.postgresql.Driver
+
+ledgerflow:
+  storage:
+    local:
+      base-dir: ${java.io.tmpdir}/ledgerflow-test-receipts
