@@ -23,7 +23,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(controllers = TestErrorController.class)
+@WebMvcTest(
+        controllers = TestErrorController.class,
+        properties = "app.jwt.secret=test-jwt-secret-key-at-least-32-bytes-long"
+)
 @Import(SecurityConfig.class)
 @WithMockUser(username = "tester")
 class GlobalExceptionHandlerWebMvcTest {

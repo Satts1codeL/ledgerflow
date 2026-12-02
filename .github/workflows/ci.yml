@@ -42,4 +42,5 @@ jobs:
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/ledgerflow_test
           SPRING_DATASOURCE_USERNAME: ledgerflow_app
           SPRING_DATASOURCE_PASSWORD: ledgerflow_ci_password
+          JWT_SECRET: ledgerflow-ci-test-jwt-secret-key-min-32-bytes-01
         run: ./mvnw -B verify

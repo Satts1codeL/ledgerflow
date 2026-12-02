@@ -4,6 +4,7 @@ import com.ledgerflow.common.exception.BusinessRuleException;
 import com.ledgerflow.common.exception.ConflictException;
 import com.ledgerflow.common.exception.ForbiddenOperationException;
 import com.ledgerflow.common.exception.ResourceNotFoundException;
+import com.ledgerflow.common.exception.UnauthorizedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -38,6 +39,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleNotFound(ResourceNotFoundException ex) {
         return buildProblemDetail(HttpStatus.NOT_FOUND, "Resource Not Found", ex.getMessage());
+    }
+
+    @ExceptionHandler(UnauthorizedException.class)
+    public ProblemDetail handleUnauthorized(UnauthorizedException ex) {
+        return buildProblemDetail(HttpStatus.UNAUTHORIZED, "Unauthorized", ex.getMessage());
     }
 
     @ExceptionHandler(ForbiddenOperationException.class)
