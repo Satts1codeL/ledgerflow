@@ -36,3 +36,9 @@ ledgerflow:
   storage:
     local:
       base-dir: ${LEDGERFLOW_STORAGE_DIR:./uploads}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-seconds: 3600
+    issuer: ledgerflow

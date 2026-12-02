@@ -9,3 +9,7 @@ ledgerflow:
   storage:
     local:
       base-dir: ${java.io.tmpdir}/ledgerflow-test-receipts
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:ledgerflow-test-jwt-secret-key-min-32-bytes-01}
