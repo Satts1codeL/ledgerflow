@@ -6,7 +6,7 @@
 | **Status** | `LOCKED` |
 | **Linked PRD** | `PRD-001` (v1.0) |
 | **Runtime** | Java 21, Spring Boot 4.2, Spring Security (JWT), Spring Data JPA, Flyway |
-| **Database** | PostgreSQL 16 hosted on OCI Ubuntu VM (accessed via SSH tunnel locally) |
+| **Database** | PostgreSQL 14 hosted on OCI Ubuntu VM (accessed via SSH tunnel locally) |
 | **Object Storage** | `ReceiptStoragePort` (`LocalDiskReceiptStorage` locally; OCI S3-compatible adapter for prod) |
 
 ## 1. Architecture Style & Package Structure
