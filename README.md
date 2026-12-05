@@ -53,6 +53,38 @@ LedgerFlow models the core backend of enterprise spend-management platforms—co
 
 ---
 
+## Expense Approval Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> DRAFT
+    DRAFT --> PENDING_MANAGER : Submit
+    PENDING_MANAGER --> CHANGES_REQUESTED : Request Changes
+    PENDING_MANAGER --> REJECTED : Reject
+    PENDING_MANAGER --> PENDING_FINANCE : Manager Approve
+    CHANGES_REQUESTED --> PENDING_MANAGER : Resubmit
+    PENDING_FINANCE --> CHANGES_REQUESTED : Request Changes
+    PENDING_FINANCE --> REJECTED : Reject
+    PENDING_FINANCE --> APPROVED : Finance Approve & Book Ledger
+    APPROVED --> [*]
+    REJECTED --> [*]
+```
+
+## Project Structure
+
+```text
+ledgerflow/
+├── docs/
+│   ├── 01-PRD.md              # Product requirements & domain rules
+│   ├── 02-ARCHITECTURE.md     # RFC-001 system design & schema contracts
+│   └── adr/                   # Architecture Decision Records (001–003)
+└── src/main/java/com/ledgerflow/
+    ├── auth/                  # Registration, BCrypt, HS256 JWT & SecurityConfig
+    ├── common/                # RFC 7807 GlobalExceptionHandler, MDC filter, pagination
+    ├── workspace/             # Multi-tenant workspaces, RBAC & WorkspaceAccessGuard
+    └── expense/               # Expense CRUD, optimistic locking & visibility rules
+```
+
 ## Implemented API Surface
 
 ### Auth (`/api/v1/auth`)
