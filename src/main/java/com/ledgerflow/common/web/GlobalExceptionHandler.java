@@ -1,5 +1,6 @@
 package com.ledgerflow.common.web;
 
+import com.ledgerflow.common.exception.BadRequestException;
 import com.ledgerflow.common.exception.BusinessRuleException;
 import com.ledgerflow.common.exception.ConflictException;
 import com.ledgerflow.common.exception.ForbiddenOperationException;
@@ -8,6 +9,7 @@ import com.ledgerflow.common.exception.UnauthorizedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -19,6 +21,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.time.Instant;
@@ -65,9 +68,31 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         );
     }
 
+    @ExceptionHandler(BadRequestException.class)
+    public ProblemDetail handleBadRequest(BadRequestException ex) {
+        return buildProblemDetail(HttpStatus.BAD_REQUEST, "Bad Request", ex.getMessage());
+    }
+
     @ExceptionHandler(BusinessRuleException.class)
     public ProblemDetail handleBusinessRule(BusinessRuleException ex) {
         return buildProblemDetail(HttpStatus.UNPROCESSABLE_CONTENT, "Business Rule Violation", ex.getMessage());
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleTypeMismatch(
+            TypeMismatchException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request
+    ) {
+        String paramName = ex instanceof MethodArgumentTypeMismatchException mismatch
+                ? mismatch.getName()
+                : ex.getPropertyName();
+        String detail = paramName != null
+                ? "Invalid value for parameter '" + paramName + "'."
+                : "One or more request parameters have an invalid format.";
+        ProblemDetail problem = buildProblemDetail(HttpStatus.BAD_REQUEST, "Invalid Parameter", detail);
+        return createResponseEntity(problem, headers, HttpStatus.BAD_REQUEST, request);
     }
 
     @Override
